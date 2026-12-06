@@ -138,6 +138,7 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 /* Brand colours and the animated DNA hero. */
 :root {
   --night: #101318;
+  --header-height: 81px;
   --night-line: #333d3b;
   --mint: #a6f0c9;
   --paper: #f4f6f0;
@@ -146,7 +147,7 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
   --gutter: clamp(20px, 5.5vw, 88px);
 }
 .site-header { background: var(--night); color: #f3f8f1; border-color: var(--night-line); }
-.header-inner { min-height: 80px; }
+.header-inner { min-height: calc(var(--header-height) - 1px); }
 .site-header .brand img { width: 204px; }
 .site-header .nav-cta, .site-header .menu-button {
   color: var(--mint); border-color: #52645a; background: transparent;
@@ -159,7 +160,8 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
   display: grid;
   align-items: center;
   overflow: hidden;
-  min-height: clamp(520px, 48vw, 690px);
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100dvh - var(--header-height));
   padding-block: 60px;
   color: #f2f7f0;
   background: radial-gradient(ellipse at 81% 47%, #123a59, #0b1b2b 45%, #0b111b 84%);
@@ -185,20 +187,6 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 }
 .hero-inner { width: min(calc(100% - 2 * var(--gutter)), var(--measure)); }
 .hero-content { max-width: 42rem; }
-.hero-motion {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 19px;
-  padding: .55rem .75rem;
-  border: 1px solid #839eaf;
-  border-radius: 6px;
-  background: #0a1929ed;
-  color: #e1f1f8;
-  font-size: .875rem;
-  min-height: 44px;
-  cursor: pointer;
-}
-.hero-motion:hover { background: #19334b; }
 .hero .eyebrow { color: var(--mint); margin-bottom: 25px; }
 .hero .eyebrow span { background: currentColor; }
 .hero h1 { font-size: clamp(3.35rem, 7.2vw, 7rem); line-height: .91; letter-spacing: -.07em; }
@@ -215,13 +203,13 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
   .hero h1 { font-size: clamp(3.2rem, 7vw, 4rem); }
 }
 @media (max-width: 730px) {
-  .hero { min-height: 520px; padding-block: 48px 86px; }
+  :root { --header-height: 71px; }
+  .hero { padding-block: clamp(30px, 6vh, 54px); }
   .hero-dna { object-position: 70% center; }
   .hero::after {
     background: linear-gradient(90deg, #09111be6, #09111bab 60%, #09111b46),
       linear-gradient(180deg, #09111bda 4%, #09111b94 39%, transparent 79%, #09111b8f);
   }
-  .header-inner { min-height: 70px; }
   .site-header .brand img { width: min(172px, 50vw); }
   .hero h1 { font-size: clamp(3.45rem, 11vw, 5.3rem); }
   .hero .eyebrow { margin-bottom: 17px; }

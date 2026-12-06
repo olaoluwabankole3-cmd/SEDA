@@ -1,60 +1,29 @@
 const video = document.querySelector('.hero-dna');
-const button = document.querySelector('.hero-motion');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
 let visible = false;
-let requested = !reducedMotion.matches;
-let attempt = 0;
-let failed = false;
 
-function updateButton() {
-  button.textContent = video.paused ? 'Play animation' : 'Pause animation';
-}
-
-async function syncPlayback() {
-  const current = ++attempt;
-  if (!requested || !visible || document.hidden || failed) {
+function syncPlayback() {
+  if (video.ended || video.error || reducedMotion.matches || !visible || document.hidden) {
     video.pause();
-    updateButton();
     return;
   }
 
   if (!video.hasAttribute('src')) {
     video.src = video.dataset.video;
+    // The six-second clip plays once in 4.8 seconds without a playback control.
+    video.playbackRate = 1.25;
   }
-
-  try {
-    await video.play();
-  } catch (error) {
-    if (current === attempt && error.name !== 'AbortError') {
-      requested = false;
-    }
-  }
-
-  if (current === attempt) updateButton();
+  video.play().catch(() => {
+    // Autoplay restrictions leave the poster in place.
+  });
 }
 
-if (video.canPlayType('video/mp4; codecs="avc1.42E01E"')) {
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    requested = video.paused;
-    syncPlayback();
-  });
-  video.addEventListener('play', updateButton);
-  video.addEventListener('pause', updateButton);
-  video.addEventListener('error', () => {
-    failed = true;
-    button.hidden = true;
-  });
-  reducedMotion.addEventListener('change', () => {
-    requested = !reducedMotion.matches;
-    syncPlayback();
-  });
-  document.addEventListener('visibilitychange', syncPlayback);
+if (video.canPlayType('video/mp4; codecs="avc1.64001F"')) {
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     syncPlayback();
   });
   observer.observe(video.closest('.hero'));
-  updateButton();
+  reducedMotion.addEventListener('change', syncPlayback);
+  document.addEventListener('visibilitychange', syncPlayback);
 }
