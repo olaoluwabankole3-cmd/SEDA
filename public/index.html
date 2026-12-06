@@ -10,6 +10,9 @@
 <link rel="stylesheet" href="site.css">
 <script src="site.js" defer></script>
 <script type="module" src="dna.js"></script>
+<script src="vendor/gsap/gsap.min.js" defer></script>
+<script src="vendor/gsap/ScrollTrigger.min.js" defer></script>
+<script src="motion.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -21,6 +24,7 @@
       <a href="#about">About</a><a href="#services">Services</a><a href="#leadership">Leadership</a><a class="nav-cta" href="#contact">Get in touch</a>
     </nav>
   </div>
+  <div class="page-progress" aria-hidden="true"></div>
 </header>
 <main id="main">
 <section class="hero" id="top" aria-labelledby="hero-heading">
@@ -46,7 +50,7 @@
 <section class="section services" id="services" aria-labelledby="services-heading">
  <div class="shell">
   <p class="eyebrow"><span></span> WHO WE HELP</p>
-  <div class="section-intro"><h2 id="services-heading">Your challenges.<br><em>Our solutions.</em></h2><p>Every organisation faces different constraints. We work with your team to identify what’s slowing care down and design improvements you can put into practice.</p></div>
+  <div class="section-intro"><h2 id="services-heading"><span class="heading-line"><span>Your challenges.</span></span> <span class="heading-line"><span><em>Our solutions.</em></span></span></h2><p>Every organisation faces different constraints. We work with your team to identify what’s slowing care down and design improvements you can put into practice.</p></div>
   <div class="service-grid">
    <article class="service-card">
     <div class="icon" aria-hidden="true">✚</div><h3>Hospitals &amp;<br>Healthcare Facilities</h3>
@@ -72,13 +76,14 @@
 
 <section class="section about" id="about" aria-labelledby="about-heading">
  <div class="shell about-grid">
-  <div>
+  <div class="about-story">
    <p class="eyebrow"><span></span> OUR STORY &amp; WHO WE ARE</p>
-   <h2 id="about-heading">Creating<br><em>with you.</em></h2>
+   <h2 id="about-heading"><span class="heading-line"><span>Creating</span></span> <span class="heading-line"><span><em>with you.</em></span></span></h2>
    <p class="lead">Ṣẹ̀dá means “to create” in Yoruba. We chose the name because lasting improvements are built with the people who deliver and depend on care.</p>
    <p>Ṣẹ̀dá Consulting grew out of frontline experience with overcrowding, workforce pressure, and constrained resources. We bring clinical operations and health systems expertise to the work of redesigning how care is delivered.</p>
   </div>
   <div class="principles">
+   <div class="principles-track" aria-hidden="true"><span></span></div>
    <article><h3>Our vision</h3><p>Healthcare systems that deliver timely, effective care in everyday operations and during a crisis.</p></article>
    <article><h3>Our mission</h3><p>Co-create efficient, sustainable healthcare systems through better workflows, emergency readiness, and technology that fits the setting.</p></article>
    <article><h3>Our philosophy</h3><p>Start with how care is actually delivered. Listen to the people doing the work, understand the bottlenecks, and use evidence to decide what to change.</p></article>
@@ -88,15 +93,15 @@
 
 <section class="section leadership" id="leadership" aria-labelledby="leadership-heading">
  <div class="shell leadership-grid">
-  <div><p class="eyebrow"><span></span> LEADERSHIP &amp; TEAM</p><h2 id="leadership-heading">Frontline experience.<br><em>Systems perspective.</em></h2><img class="leadership-photo" src="assets/healthcare-team.webp" width="1400" height="1050" alt="Illustration of colleagues discussing care in a hospital corridor" loading="lazy"></div>
-  <div><p class="lead">Our consulting is grounded in more than two decades of healthcare leadership, clinical operations, and health systems transformation across the public and private sectors.</p><p>Our founder spent 12 years leading a tertiary Emergency Department, managing high-risk patient flows, operational bottlenecks, and crisis response. That work included the Ebola outbreak, the COVID-19 pandemic, and multiple Lassa fever outbreaks.</p><p>We bring that perspective into engagements with clinical, operational, and executive teams so decisions reflect how care is delivered on the ground.</p></div>
+  <div><p class="eyebrow"><span></span> LEADERSHIP &amp; TEAM</p><h2 id="leadership-heading"><span class="heading-line"><span>Frontline experience.</span></span> <span class="heading-line"><span><em>Systems perspective.</em></span></span></h2><figure class="leadership-media"><img class="leadership-photo" src="assets/healthcare-team.webp" width="1400" height="1050" alt="Illustration of colleagues discussing care in a hospital corridor" loading="lazy"></figure></div>
+  <div class="leadership-copy"><p class="lead">Our consulting is grounded in more than two decades of healthcare leadership, clinical operations, and health systems transformation across the public and private sectors.</p><p>Our founder spent 12 years leading a tertiary Emergency Department, managing high-risk patient flows, operational bottlenecks, and crisis response. That work included the Ebola outbreak, the COVID-19 pandemic, and multiple Lassa fever outbreaks.</p><p>We bring that perspective into engagements with clinical, operational, and executive teams so decisions reflect how care is delivered on the ground.</p></div>
  </div>
 </section>
 
 <section class="section difference" id="difference" aria-labelledby="difference-heading">
  <div class="shell">
   <p class="eyebrow"><span></span> OUR DIFFERENCE</p>
-  <div class="section-intro"><h2 id="difference-heading">Improvement that<br><em>fits your setting.</em></h2><p>We design around your team, infrastructure, and regulatory environment so the changes can work in daily operations.</p></div>
+  <div class="section-intro"><h2 id="difference-heading"><span class="heading-line"><span>Improvement that</span></span> <span class="heading-line"><span><em>fits your setting.</em></span></span></h2><p>We design around your team, infrastructure, and regulatory environment so the changes can work in daily operations.</p></div>
   <div class="difference-grid">
    <article><h3>Operational efficiency</h3><p>Identify where work stalls, clarify handoffs, and help teams use available capacity more effectively.</p></article>
    <article><h3>Technology with a clear purpose</h3><p>Evaluate tools such as AI-assisted workflow analysis and remote patient monitoring against the problem they need to solve.</p></article>
@@ -108,7 +113,7 @@
 
 <section class="section contact" id="contact" aria-labelledby="contact-heading">
  <div class="shell contact-grid">
-  <div><p class="eyebrow"><span></span> OUR COMMITMENT TO CLIENTS</p><h2 id="contact-heading">Let’s build<br><em>better care.</em></h2><p class="lead">We agree on priorities with your team, define how progress will be measured, and plan for your team to sustain the improvements.</p><p>Tell us what your organisation is working through and what you want to improve.</p></div>
+  <div><p class="eyebrow"><span></span> OUR COMMITMENT TO CLIENTS</p><h2 id="contact-heading"><span class="heading-line"><span>Let’s build</span></span> <span class="heading-line"><span><em>better care.</em></span></span></h2><p class="lead">We agree on priorities with your team, define how progress will be measured, and plan for your team to sustain the improvements.</p><p>Tell us what your organisation is working through and what you want to improve.</p></div>
   <form id="enquiry" hidden>
    <h3>Prepare an enquiry</h3>
    <p class="form-hint" id="enquiry-hint">Create a message you can copy or download to share with Ṣẹ̀dá Consulting. Use operational details and leave out patient information.</p>
