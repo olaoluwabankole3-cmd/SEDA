@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/seda-mark.webp" type="image/webp">
 <link rel="stylesheet" href="site.css">
 <script src="site.js" defer></script>
-<script type="module" src="scene.js"></script>
+<script type="module" src="dna.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,21 +24,16 @@
 </header>
 <main id="main">
 <section class="hero" id="top" aria-labelledby="hero-heading">
-  <div class="shell hero-grid">
+  <canvas class="hero-dna" aria-hidden="true"></canvas>
+  <div class="shell hero-inner">
     <div class="hero-content">
       <p class="eyebrow"><span></span> HEALTH SYSTEMS CONSULTING</p>
       <h1 id="hero-heading">Better systems.<br><em>Better care.</em></h1>
       <p class="hero-description">Improve patient flow. Prepare for emergencies. Build healthcare operations that work better for patients and the people who care for them.</p>
       <div class="hero-actions"><a class="button primary" href="#contact">Discuss your needs</a><a class="button secondary" href="#services">Explore our services</a></div>
     </div>
-    <figure class="hero-media" aria-label="Interactive sculpture representing connected healthcare systems">
-      <div class="scene-view">
-        <img class="scene-poster" src="assets/systems-sculpture.webp" width="1100" height="920" alt="">
-        <canvas id="systems-scene" aria-hidden="true"></canvas>
-      </div>
-      <figcaption class="scene-caption"><span>Healthcare systems, connected</span><div class="scene-controls" hidden aria-label="3D sculpture controls"><button type="button" class="scene-rotate" aria-label="Rotate sculpture left" data-angle="-1">‹</button><button type="button" class="scene-rotate" aria-label="Rotate sculpture right" data-angle="1">›</button></div></figcaption>
-    </figure>
   </div>
+  <button class="hero-motion" type="button" hidden>Pause animation</button>
 </section>
 <div class="facts" aria-label="Leadership experience">
  <div class="shell facts-grid">
