@@ -42,8 +42,13 @@
       }
     }
 
-    const facts = document.querySelector('.facts');
-    reveal(facts, select('.facts-grid > div', facts), { onLoad: true, distance: 14, stagger: .09 });
+    for (const [index, card] of select('.fact-card').entries()) {
+      reveal(card, [card], {
+        onLoad: true,
+        distance: 24,
+        duration: .56 + index * .09,
+      });
+    }
 
     for (const section of select('.section')) {
       reveal(section, select('.eyebrow', section), { distance: 18 });
