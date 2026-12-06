@@ -39,6 +39,7 @@
   <div class="shell header-inner">
     <a class="brand" href="#top" aria-label="Ṣẹ̀dá Consulting home"><img src="assets/seda-logo-light.webp" width="794" height="165" alt="Ṣẹ̀dá Consulting"></a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu <span class="menu-icon" aria-hidden="true"></span></button>
+    <div class="menu-scrim" aria-hidden="true" hidden></div>
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
       <a href="#about">About</a><a href="#services">Services</a><a href="#leadership">Leadership</a><a class="nav-cta" href="#contact">Get in touch</a>
     </nav>
@@ -83,22 +84,31 @@
   <div class="section-intro"><h2 id="services-heading"><span class="heading-line"><span>Your challenges.</span></span> <span class="heading-line"><span><em>Our solutions.</em></span></span></h2><p>Every organisation faces different constraints. We work with your team to identify what’s slowing care down and design improvements you can put into practice.</p></div>
   <div class="service-grid">
    <article class="service-card">
-    <div class="icon" aria-hidden="true">✚</div><h3>Hospitals &amp;<br>Healthcare Facilities</h3>
+    <div class="icon" aria-hidden="true">✚</div><h3 id="service-hospitals-heading">Hospitals &amp;<br> Healthcare Facilities</h3>
+    <button class="service-toggle" type="button" aria-labelledby="service-hospitals-heading" aria-controls="service-hospitals-details" aria-expanded="false" hidden><span aria-hidden="true"></span></button>
+    <div class="service-details" id="service-hospitals-details">
     <p>Reduce pressure from crowded emergency rooms, long waits, uneven resource allocation, and workforce burnout.</p>
     <ul><li>Patient flow and capacity management</li><li>Workflow design and resource planning</li><li>AI-assisted process optimisation where appropriate</li></ul>
     <a href="#contact" data-sector="Hospitals &amp; healthcare facilities">Discuss hospital operations</a>
+    </div>
    </article>
    <article class="service-card">
-    <div class="icon government" aria-hidden="true"><i></i><b></b><b></b><b></b></div><h3>Government<br>Health Agencies</h3>
+    <div class="icon government" aria-hidden="true"><i></i><b></b><b></b><b></b></div><h3 id="service-government-heading">Government<br> Health Agencies</h3>
+    <button class="service-toggle" type="button" aria-labelledby="service-government-heading" aria-controls="service-government-details" aria-expanded="false" hidden><span aria-hidden="true"></span></button>
+    <div class="service-details" id="service-government-details">
     <p>Coordinate fragmented services, turn policy into practice, and prepare for public health emergencies with limited resources.</p>
     <ul><li>Data-informed public health strategy</li><li>Emergency and crisis preparedness</li><li>Policy advisory and implementation support</li></ul>
     <a href="#contact" data-sector="Government health agencies">Discuss health systems strategy</a>
+    </div>
    </article>
    <article class="service-card">
-    <div class="icon corporate" aria-hidden="true"><i></i></div><h3>Corporate<br>Health Organisations</h3>
+    <div class="icon corporate" aria-hidden="true"><i></i></div><h3 id="service-corporate-heading">Corporate<br> Health Organisations</h3>
+    <button class="service-toggle" type="button" aria-labelledby="service-corporate-heading" aria-controls="service-corporate-details" aria-expanded="false" hidden><span aria-hidden="true"></span></button>
+    <div class="service-details" id="service-corporate-details">
     <p>Address rising healthcare costs and identify where employee health and wellness programmes could better meet workforce needs.</p>
     <ul><li>Employee health and wellness programme review</li><li>Corporate healthcare process improvement</li><li>Assessment of remote monitoring opportunities</li></ul>
     <a href="#contact" data-sector="Corporate health organisations">Discuss corporate health</a>
+    </div>
    </article>
   </div>
  </div>

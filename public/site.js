@@ -2,11 +2,14 @@ const menuButton = document.querySelector('.menu-button');
 const nav = document.querySelector('#primary-nav');
 const header = menuButton.closest('.site-header');
 const smallScreen = window.matchMedia('(max-width: 800px)');
+const phoneScreen = window.matchMedia('(max-width: 600px)');
+const menuScrim = header.querySelector('.menu-scrim');
 header.dataset.menuReady = '';
 
 function setMenu(open) {
   menuButton.setAttribute('aria-expanded', String(open));
   nav.hidden = smallScreen.matches && !open;
+  menuScrim.hidden = !phoneScreen.matches || !open;
 }
 
 function syncMenu() {
@@ -31,8 +34,36 @@ document.addEventListener('pointerdown', (event) => {
     setMenu(false);
   }
 });
+menuScrim.addEventListener('click', () => {
+  setMenu(false);
+  menuButton.focus();
+});
+header.addEventListener('focusout', (event) => {
+  if (phoneScreen.matches && !nav.hidden && event.relatedTarget && !header.contains(event.relatedTarget)) {
+    setMenu(false);
+  }
+});
 smallScreen.addEventListener('change', syncMenu);
+phoneScreen.addEventListener('change', syncMenu);
 syncMenu();
+
+const serviceToggles = document.querySelectorAll('.service-toggle');
+function updateService(toggle, open) {
+  const details = document.getElementById(toggle.getAttribute('aria-controls'));
+  toggle.hidden = !phoneScreen.matches;
+  toggle.setAttribute('aria-expanded', String(open));
+  details.hidden = phoneScreen.matches && !open;
+}
+function syncServices() {
+  serviceToggles.forEach((toggle) => updateService(toggle, false));
+}
+serviceToggles.forEach((toggle) => {
+  toggle.addEventListener('click', () => {
+    updateService(toggle, toggle.getAttribute('aria-expanded') !== 'true');
+  });
+});
+phoneScreen.addEventListener('change', syncServices);
+syncServices();
 
 const enquiry = document.querySelector('#enquiry');
 const draft = document.querySelector('#enquiry-draft');
