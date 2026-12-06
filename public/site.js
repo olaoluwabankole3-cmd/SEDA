@@ -1,6 +1,8 @@
 const menuButton = document.querySelector('.menu-button');
 const nav = document.querySelector('#primary-nav');
-const smallScreen = window.matchMedia('(max-width: 730px)');
+const header = menuButton.closest('.site-header');
+const smallScreen = window.matchMedia('(max-width: 800px)');
+header.dataset.menuReady = '';
 
 function setMenu(open) {
   menuButton.setAttribute('aria-expanded', String(open));
@@ -21,6 +23,11 @@ nav.addEventListener('click', (event) => {
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && smallScreen.matches && !nav.hidden) {
     menuButton.focus();
+    setMenu(false);
+  }
+});
+document.addEventListener('pointerdown', (event) => {
+  if (smallScreen.matches && !nav.hidden && !header.contains(event.target)) {
     setMenu(false);
   }
 });
