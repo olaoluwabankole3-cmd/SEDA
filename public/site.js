@@ -1,4 +1,5 @@
 const menuButton = document.querySelector('.menu-button');
+const menuLabel = menuButton.querySelector('.menu-label');
 const nav = document.querySelector('#primary-nav');
 const header = menuButton.closest('.site-header');
 const smallScreen = window.matchMedia('(max-width: 800px)');
@@ -8,6 +9,7 @@ header.dataset.menuReady = '';
 
 function setMenu(open) {
   menuButton.setAttribute('aria-expanded', String(open));
+  menuLabel.textContent = phoneScreen.matches && open ? 'Close' : 'Menu';
   nav.hidden = smallScreen.matches && !open;
   menuScrim.hidden = !phoneScreen.matches || !open;
 }
