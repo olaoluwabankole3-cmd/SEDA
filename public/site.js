@@ -1,0 +1,93 @@
+const menuButton = document.querySelector('.menu-button');
+const nav = document.querySelector('#primary-nav');
+const smallScreen = window.matchMedia('(max-width: 730px)');
+
+function setMenu(open) {
+  menuButton.setAttribute('aria-expanded', String(open));
+  nav.hidden = smallScreen.matches && !open;
+}
+
+function syncMenu() {
+  menuButton.hidden = !smallScreen.matches;
+  setMenu(false);
+}
+
+menuButton.addEventListener('click', () => {
+  setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+});
+nav.addEventListener('click', (event) => {
+  if (event.target.closest('a') && smallScreen.matches) setMenu(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && smallScreen.matches && !nav.hidden) {
+    menuButton.focus();
+    setMenu(false);
+  }
+});
+smallScreen.addEventListener('change', syncMenu);
+syncMenu();
+
+const enquiry = document.querySelector('#enquiry');
+const draft = document.querySelector('#enquiry-draft');
+const status = document.querySelector('#enquiry-status');
+enquiry.hidden = false;
+
+document.querySelectorAll('[data-sector]').forEach((link) => {
+  link.addEventListener('click', () => {
+    enquiry.elements.sector.value = link.dataset.sector;
+    draft.hidden = true;
+    status.textContent = '';
+  });
+});
+
+enquiry.addEventListener('input', () => {
+  draft.hidden = true;
+  status.textContent = '';
+});
+
+enquiry.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const fields = new FormData(enquiry);
+  const name = fields.get('name').trim();
+  const organisation = fields.get('organisation').trim();
+  const sector = fields.get('sector');
+  const challenge = fields.get('challenge').trim();
+  if (!name || !organisation || !challenge) {
+    status.textContent = 'Enter your name, organisation, and what you would like to improve.';
+    return;
+  }
+
+  const text = [
+    'Consulting enquiry for Ṣẹ̀dá Consulting',
+    '',
+    'Name: ' + name,
+    'Organisation: ' + organisation,
+    'Sector: ' + sector,
+    '',
+    'What we would like to improve',
+    challenge
+  ].join('\n');
+
+  if (event.submitter?.value === 'download') {
+    const file = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(file);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Seda-Consulting-Enquiry.txt';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = 'Your enquiry draft is ready in your downloads.';
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent = 'Your enquiry was copied. You can paste it into a message.';
+  } catch {
+    draft.value = text;
+    draft.hidden = false;
+    draft.focus();
+    draft.select();
+    status.textContent = 'Your draft is selected and ready to copy.';
+  }
+});
