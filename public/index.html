@@ -8,6 +8,18 @@
 <title>Ṣẹ̀dá Consulting | Healthcare Quality & Process Management</title>
 <link rel="icon" href="assets/seda-mark.webp" type="image/webp">
 <link rel="stylesheet" href="site.css">
+<script>
+  if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    try {
+      if (!sessionStorage.getItem('seda-intro-seen')) {
+        sessionStorage.setItem('seda-intro-seen', '1');
+        document.documentElement.setAttribute('data-brand-intro', '');
+      }
+    } catch {
+      document.documentElement.setAttribute('data-brand-intro', '');
+    }
+  }
+</script>
 <script src="site.js" defer></script>
 <script type="module" src="dna.js"></script>
 <script src="vendor/gsap/gsap.min.js" defer></script>
@@ -15,6 +27,13 @@
 <script src="motion.js" defer></script>
 </head>
 <body>
+<div class="brand-intro" aria-hidden="true">
+  <div class="intro-halo"></div>
+  <div class="intro-lockup">
+    <img class="intro-mark" src="assets/seda-logo-light.webp" width="794" height="165" alt="">
+    <img class="intro-wordmark" src="assets/seda-logo-light.webp" width="794" height="165" alt="">
+  </div>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="shell header-inner">

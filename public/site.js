@@ -91,3 +91,22 @@ enquiry.addEventListener('submit', async (event) => {
     status.textContent = 'Your draft is selected and ready to copy.';
   }
 });
+
+const intro = document.querySelector('.brand-intro');
+const pageRoot = document.documentElement;
+if (pageRoot.hasAttribute('data-brand-intro')) {
+  const dismissIntro = () => {
+    pageRoot.removeAttribute('data-brand-intro');
+    intro.removeEventListener('animationend', onIntroEnd);
+    intro.removeEventListener('pointerdown', dismissIntro);
+    window.removeEventListener('keydown', dismissIntro);
+    window.removeEventListener('wheel', dismissIntro);
+  };
+  function onIntroEnd(event) {
+    if (event.target === intro) dismissIntro();
+  }
+  intro.addEventListener('animationend', onIntroEnd);
+  intro.addEventListener('pointerdown', dismissIntro);
+  window.addEventListener('keydown', dismissIntro);
+  window.addEventListener('wheel', dismissIntro, { passive: true });
+}
